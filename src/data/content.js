@@ -15,6 +15,7 @@ export const PROFILE = {
   email: "rarmouro@gmail.com",
   linkedin: "https://www.linkedin.com/in/ramiro-mouro-244b522b3/",
   github: "https://github.com/Rarx7",
+  cv: "/docs/CV-Ramiro-Mouro.pdf", // colocar el PDF en public/docs/
 };
 
 // Los fragmentos entre ** ** se muestran en negrita

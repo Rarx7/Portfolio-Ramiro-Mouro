@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal.jsx";
 import LazyMedia from "../components/LazyMedia.jsx";
-import { GithubIcon, LinkedinIcon, MailIcon } from "../components/Icons.jsx";
+import { GithubIcon, LinkedinIcon, MailIcon, DownloadIcon } from "../components/Icons.jsx";
+import EmailButton from "../components/EmailButton.jsx";
 import { PROFILE, BIO, EDUCATION, ENGLISH, SKILL_GROUPS, PROJECTS } from "../data/content.js";
 
 // El proyecto destacado va primero y ocupa todo el ancho
@@ -9,6 +10,8 @@ const ORDERED = [...PROJECTS].sort((a, b) => Number(!!b.featured) - Number(!!a.f
 
 // Convierte **texto** en negrita
 const rich = (s) => s.split("**").map((t, i) => (i % 2 ? <b key={i} style={{ color: "var(--text)" }}>{t}</b> : t));
+
+const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${PROFILE.email}&su=${encodeURIComponent("Contacto desde tu portfolio")}`;
 
 export default function Home() {
   return (
@@ -23,7 +26,8 @@ export default function Home() {
           <Reveal delay={250}><span className="avail">{PROFILE.availability}</span></Reveal>
           <Reveal delay={300} className="btns">
             <a className="btn fill" href="#/proyectos" onClick={(e) => { e.preventDefault(); document.getElementById("proyectos").scrollIntoView({ behavior: "smooth" }); }}>Ver proyectos</a>
-            <a className="btn" href={"mailto:" + PROFILE.email}><MailIcon />Contactame</a>
+            <a className="btn" href={PROFILE.cv} download="CV-Ramiro-Mouro.pdf"><DownloadIcon />Descargar CV</a>
+            <a className="btn" href="#/contacto" onClick={(e) => { e.preventDefault(); document.getElementById("contacto").scrollIntoView({ behavior: "smooth" }); }}><MailIcon />Contactame</a>
           </Reveal>
         </div>
       </header>
@@ -98,9 +102,11 @@ export default function Home() {
             <h2>Trabajemos <span>juntos</span></h2>
             <p style={{ color: "var(--muted)" }}>{PROFILE.availability}.<br />{PROFILE.location}</p>
             <div className="btns" style={{ justifyContent: "center" }}>
-              <a className="btn fill" href={"mailto:" + PROFILE.email}><MailIcon />{PROFILE.email}</a>
+              <EmailButton email={PROFILE.email} />
+              <a className="btn" href={gmail} target="_blank" rel="noopener"><MailIcon />Abrir en Gmail</a>
               <a className="btn" href={PROFILE.linkedin} target="_blank" rel="noopener"><LinkedinIcon />LinkedIn</a>
               <a className="btn" href={PROFILE.github} target="_blank" rel="noopener"><GithubIcon />GitHub</a>
+              <a className="btn" href={PROFILE.cv} download="CV-Ramiro-Mouro.pdf"><DownloadIcon />Descargar CV</a>
             </div>
           </Reveal>
         </div>

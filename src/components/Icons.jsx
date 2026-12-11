@@ -18,3 +18,15 @@ export const MailIcon = () => (
     <path d="m22 7-10 6L2 7" />
   </svg>
 );
+
+export const DownloadIcon = () => (
+  <svg {...base} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16" />
+  </svg>
+);
+
+export const CheckIcon = () => (
+  <svg {...base} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m5 13 4 4L19 7" />
+  </svg>
+);
