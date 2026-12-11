@@ -52,6 +52,6 @@ npm run preview   # previsualiza el build
 ## Autoría
 
 - **Desarrollo y diseño web:** Patricio Resio · [Linkedin](https://www.linkedin.com/in/patricio-resio/) · [Github](https://github.com/PatricioResio)
-- **Contenido, proyectos y marca personal:** Ramiro Mouro · [LinkedIn](https://www.linkedin.com/in/ramiro-mouro-244b522b3/) · [GitHub] (https://github.com/Rarx7)
+- **Contenido, proyectos y marca personal:** Ramiro Mouro · [LinkedIn](https://www.linkedin.com/in/ramiro-mouro-244b522b3/) · [GitHub](https://github.com/Rarx7)
 
 Los videojuegos, capturas y marcas que aparecen en el portfolio pertenecen a sus respectivos autores y equipos de desarrollo.
