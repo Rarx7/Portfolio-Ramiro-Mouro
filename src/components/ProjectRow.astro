@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import { ui } from "../i18n/ui";
+import { path, type Lang } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  title: string;
+  summary: string;
+  year: string;
+  status: "live" | "launching" | "pending" | "collab";
+  stack: string[];
+  // Opcionales: vienen del frontmatter del proyecto (cover y coverAlt)
+  cover?: ImageMetadata;
+  coverAlt?: string;
+}
+const { lang, slug, title, summary, year, status, stack, cover, coverAlt } = Astro.props;
+const t = ui[lang].projects;
+---
+
+<li class="reveal">
+  <a href={path(lang, `projects/${slug}`)} class:list={{ "has-thumb": !!cover }}>
+    {cover && (
+      <div class="thumb">
+        <Image
+          src={cover}
+          alt={coverAlt ?? ""}
+          widths={[400, 800]}
+          sizes="(min-width: 60rem) 18rem, 100vw"
+          loading="lazy"
+        />
+      </div>
+    )}
+    <div class="info">
+      <div class="meta">
+        <span>{year}</span>
+        <span class="status" data-status={status}>{t.status[status]}</span>
+      </div>
+      <h3 style={`view-transition-name: project-${slug}`}>{title}</h3>
+      <p class="summary">{summary}</p>
+      <p class="stack">{stack.join(" · ")}</p>
+      <span class="more">{t.caseStudy} <span class="arrow" aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</li>
+
+<style>
+  li { border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  a {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    text-decoration: none;
+    transition: padding 0.25s;
+  }
+  a:hover { padding-inline-start: 0.75rem; }
+  a:hover h3 { color: var(--accent); }
+  h3 { transition: color 0.2s; }
+
+  .info { display: grid; gap: 0.6rem; align-content: start; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: var(--step--1); color: var(--muted); }
+  .status::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; margin-inline-end: 0.45rem; background: var(--muted); }
+  .status[data-status="live"]::before { background: #2f9e5b; }
+  .status[data-status="launching"]::before { background: var(--accent); }
+  .summary { max-width: 52ch; }
+  .stack { font-size: var(--step--1); color: var(--muted); }
+  .more { font-size: 0.95rem; font-weight: 500; }
+  .arrow { display: inline-block; transition: transform 0.25s; }
+  a:hover .arrow { transform: translateX(0.35rem); }
+
+  /* Captura: proporción fija para que todas queden parejas y no haya saltos de layout */
+  .thumb {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+  .thumb :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .status[data-status="launching"]::before { animation: pulse 2s ease-in-out infinite; }
+    .thumb :global(img) { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    a:hover .thumb :global(img) { transform: scale(1.03); }
+  }
+
+  /* Escritorio: texto a la izquierda y captura a la derecha */
+  @media (min-width: 48rem) {
+    a.has-thumb { grid-template-columns: 1fr 18rem; align-items: center; gap: var(--space-4); }
+    a.has-thumb .thumb { order: 2; }
+  }
+</style>
